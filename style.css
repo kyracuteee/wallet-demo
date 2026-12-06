@@ -1,3 +1,10 @@
+:root {
+    --background: #f2f2f7;
+    --panel: #ffffff;
+    --primary: #171717;
+    --secondary: #8e8e93;
+    --blue: #007aff;
+}
 
 * {
     box-sizing: border-box;
@@ -6,96 +13,687 @@
 
 body {
     margin: 0;
-    padding: 20px 16px;
-    background: #f2f2f7;
-    color: #171717;
+    background: var(--background);
+    color: var(--primary);
     font-family: -apple-system, BlinkMacSystemFont,
                  sans-serif;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
-header {
+[hidden] {
+    display: none !important;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+#app {
+    max-width: 500px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+}
+
+.wallet-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    padding: 8px 20px 18px;
 }
 
-h1 {
-    font-size: 32px;
+.wallet-header h1 {
+    font-size: 30px;
     font-weight: 700;
     margin: 0;
 }
 
-header button {
-    width: 44px;
-    height: 44px;
-    border: none;
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-actions button,
+.circle-button {
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: #ffffff;
-    font-size: 26px;
-    color: #171717;
-    cursor: pointer;
+    background: white;
+    color: var(--primary);
+    font-size: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.demo-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #555555;
-    text-align: center;
-    padding: 12px;
-    background: #e5e7eb;
-    border-radius: 12px;
-    margin-bottom: 20px;
-}
-
-#wallet {
-    max-width: 480px;
-    margin: 0 auto;
+#cardStack {
+    padding: 0 16px 40px;
 }
 
 .wallet-card {
+    position: relative;
     width: 100%;
     aspect-ratio: 1.586;
-    border-radius: 20px;
-    padding: 24px;
+    border-radius: 18px;
+    overflow: hidden;
     background: linear-gradient(
-        135deg,
-        #536976,
-        #292e49
+        135deg, #64748b, #334155
     );
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,.16);
     color: white;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+#cardStack .wallet-card + .wallet-card {
+    margin-top: -35%;
+}
+
+.card-number {
+    position: absolute;
+    left: 24px;
+    bottom: 21px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .8px;
+}
+
+.card-demo {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    background: rgba(0,0,0,.65);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.detail-header {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px 16px;
 }
 
-.wallet-card h2 {
-    font-size: 23px;
-    margin: 0;
+.spacer {
+    flex: 1;
 }
 
-.wallet-card p {
-    font-size: 20px;
-    letter-spacing: 2px;
-    margin: 0;
+.detail-card {
+    margin: 0 16px;
 }
 
-#transactions {
-    margin-top: 28px;
-}
-
-#transactions h2 {
+.section-title {
     font-size: 24px;
+    font-weight: 700;
+    margin: 22px 20px 12px;
+}
+
+.panel {
+    background: var(--panel);
+    border-radius: 24px;
+    margin: 16px;
+    overflow: hidden;
+}
+
+.transaction-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    min-height: 76px;
+    border-bottom: 1px solid #e5e5ea;
+    cursor: pointer;
+}
+
+.transaction-row:last-child {
+    border-bottom: none;
+}
+
+.transaction-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background: #ff9500;
+    color: white;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 22px;
+}
+
+.transaction-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.transaction-time {
+    font-size: 14px;
+    color: var(--secondary);
+    margin-top: 3px;
+}
+
+.transaction-amount {
+    font-size: 17px;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    min-height: 74px;
+    font-size: 21px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-value {
+    color: var(--secondary);
+}
+
+.edit-button {
+    color: var(--blue);
+    background: transparent;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.amount-display {
+    font-size: clamp(36px, 12vw, 62px);
+    font-weight: 600;
+    text-align: center;
+    margin: 20px 16px 8px;
+}
+
+.transaction-subtitle {
+    text-align: center;
+    color: var(--secondary);
+    font-size: 19px;
+    padding: 4px 18px;
+}
+
+input, select {
+    max-width: 55%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #d1d1d6;
+    border-radius: 8px;
+    background: white;
+}
+
+.demo-label {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 12px;
+    padding-bottom: calc(
+        10px + env(safe-area-inset-bottom)
+    );
+    text-align: center;
+    background: #253449;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 999;
+}
+
+.demo-notice {
+    margin: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff0cf;
+    color: #795500;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-demo {
+    top: 12px;
+    left: auto;
+    right: 14px;
+    background: transparent;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+#app {
+    padding-bottom: 20px;
+}
+
+
+#app {
+    padding-bottom: 20px;
+}
+
+
+#app {
+    padding-bottom: 20px;
+}
+
+
+.numbers-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 16px;
     margin-bottom: 12px;
 }
 
-.transaction {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 18px;
-    background: white;
-    border-radius: 20px;
+.numbers-header strong {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.numbers-header .circle-button {
+    width: 44px;
+    height: 44px;
+    font-size: 36px;
+}
+
+.numbers-header .edit-button {
+    padding: 8px 0;
     font-size: 17px;
 }
+
+.numbers-content {
+    padding: 0 20px;
+}
+
+.number-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+    padding: 0 20px;
+    margin-top: 22px;
+    background: #ffffff;
+    border-radius: 20px;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.number-value {
+    color: #8e8e93;
+}
+
+.number-description {
+    margin: 8px 20px 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #8e8e93;
+}
+
+
+.transaction-row {
+    align-items: flex-start;
+    min-height: 76px;
+    padding: 14px;
+    gap: 12px;
+    position: relative;
+    border-bottom: none;
+}
+
+.transaction-row:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 58px;
+    right: 14px;
+    height: 1px;
+    background: #e5e5ea;
+}
+
+.transaction-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+.transaction-name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.transaction-time {
+    font-size: 13px;
+    line-height: 1.25;
+    color: #8e8e93;
+    margin-top: 2px;
+}
+
+.transaction-amount {
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+#cardDetailPage .panel {
+    border-radius: 24px;
+}
+
+#cardDetailPage .section-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+.detail-header {
+    gap: 8px;
+    padding: 8px 16px 16px;
+}
+
+.detail-header .circle-button {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #eaeaec;
+    color: #000000;
+}
+
+.circle-button svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.transaction-row > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaction-icon {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.transaction-amount {
+    flex-shrink: 0;
+}
+
+
+.demo-notice {
+    background: transparent;
+    color: #636366;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 0;
+    margin: 8px 16px;
+    text-align: center;
+    border-radius: 0;
+}
+
+
+#transactionDetailPage .detail-header {
+    padding: 8px 18px 12px;
+}
+
+#transactionDetailPage .circle-button {
+    width: 44px;
+    height: 44px;
+    font-size: 36px;
+    background: #fafafa;
+}
+
+#transactionDetailPage .amount-display {
+    font-size: 62px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin: 16px 18px 8px;
+}
+
+#transactionDetailPage .transaction-subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #8e8e93;
+    padding: 0 18px;
+}
+
+#transactionDetailPage .panel {
+    margin: 28px 18px 16px;
+    border-radius: 24px;
+    background: #ffffff;
+}
+
+#transactionDetailPage .info-row {
+    min-height: 48px;
+    padding: 14px 18px;
+    font-size: 16px;
+}
+
+#transactionDetailPage .demo-notice {
+    background: transparent;
+    color: #636366;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px;
+    margin: 8px 18px;
+}
+
+
+#transactionDetailPage {
+    background: #f2f2f7;
+    padding-bottom: 32px;
+}
+
+#transactionDetailPage .amount-display {
+    font-size: 62px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: -1.5px;
+}
+
+#transactionDetailPage .transaction-subtitle {
+    font-size: 17px;
+    color: #8e8e93;
+    text-align: center;
+    line-height: 1.45;
+}
+
+#transactionDetailPage .panel {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 22px 18px;
+}
+
+#transactionDetailPage .info-row {
+    padding: 16px 18px;
+    font-size: 16px;
+}
+
+.detail-location {
+    background: #e9e9ee;
+    border-radius: 16px;
+    padding: 18px;
+    line-height: 1.5;
+}
+
+.detail-action {
+    background: #ffffff;
+    border-radius: 24px;
+    margin: 14px 18px;
+    padding: 18px;
+    color: #007aff;
+    font-size: 17px;
+}
+
+
+#transactionDetailPage .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 54px;
+}
+
+#transactionDetailPage .info-row:not(:last-child) {
+    border-bottom: 1px solid #e5e5ea;
+}
+
+#transactionDetailPage .edit-button {
+    color: #007aff;
+    background: transparent;
+    border: none;
+    font-size: 17px;
+}
+
+.detail-location p {
+    margin: 8px 0;
+    color: #636366;
+}
+
+.detail-location small {
+    font-size: 13px;
+    color: #636366;
+}
+
+
+.merchant-support {
+    padding: 0 18px 24px;
+}
+
+.support-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: none;
+    border-radius: 24px;
+    color: #007aff;
+    font-size: 17px;
+    font-weight: 400;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.support-description {
+    margin: 8px 18px 22px;
+    color: #8e8e93;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+
+.support-edit-button {
+    display: block;
+    margin: 12px auto;
+    padding: 8px 16px;
+    background: transparent;
+    color: #007aff;
+    font-size: 15px;
+    font-weight: 400;
+    border: none;
+}
+
+
+
+#cardStack{position:relative;margin:0 16px;padding:0;touch-action:none;overflow:visible;}
+#cardStack .wallet-card,#cardStack .wallet-card + .wallet-card{position:absolute;top:0;left:0;margin:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform;}
+#currentCard .wallet-card{touch-action:none;}
+.persistent-demo{padding:10px 16px;background:#253449;color:white;text-align:center;font-weight:700;font-size:13px;}
+.card-demo{top:12px;left:14px;right:auto;background:#253449;padding:5px 8px;font-weight:700;font-size:12px;}
+.demo-notice,#transactionDetailPage .demo-notice{background:#fff0cf;color:#795500;padding:10px;font-weight:700;border-radius:8px;}
+@media(prefers-reduced-motion:reduce){#cardStack .wallet-card{transition:none!important;}}
+
+.merchant-support {
+    padding: 0 18px 24px;
+}
+
+.support-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: none;
+    border-radius: 24px;
+    color: #007aff;
+    font-size: 17px;
+    font-weight: 400;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.support-description {
+    margin: 8px 18px 22px;
+    color: #8e8e93;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+
+.merchant-support {
+    padding: 0 18px 24px;
+}
+
+.support-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: none;
+    border-radius: 24px;
+    color: #007aff;
+    font-size: 17px;
+    font-weight: 400;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.support-description {
+    margin: 8px 18px 22px;
+    color: #8e8e93;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+

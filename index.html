@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Wallet Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <header>
+        <h1>钱包演示</h1>
+        <button id="addButton">＋</button>
+    </header>
+
+    <p class="demo-label">
+        DEMO · 模拟钱包 · 非真实支付应用
+    </p>
+
+    <main id="wallet">
+        <div class="wallet-card">
+            <h2>Demo Card</h2>
+            <p>•••• 1234</p>
+        </div>
+
+        <section id="transactions">
+            <h2>示例交易</h2>
+            <div class="transaction">
+                <span>示例商家</span>
+                <span>£10.00</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

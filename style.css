@@ -1,0 +1,101 @@
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 20px 16px;
+    background: #f2f2f7;
+    color: #171717;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+header button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 26px;
+    color: #171717;
+    cursor: pointer;
+}
+
+.demo-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555555;
+    text-align: center;
+    padding: 12px;
+    background: #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+#wallet {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.wallet-card {
+    width: 100%;
+    aspect-ratio: 1.586;
+    border-radius: 20px;
+    padding: 24px;
+    background: linear-gradient(
+        135deg,
+        #536976,
+        #292e49
+    );
+    color: white;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.wallet-card h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.wallet-card p {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+#transactions {
+    margin-top: 28px;
+}
+
+#transactions h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 18px;
+    background: white;
+    border-radius: 20px;
+    font-size: 17px;
+}

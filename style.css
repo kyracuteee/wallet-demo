@@ -753,3 +753,29 @@ input, select {
     padding-bottom: 16px;
 }
 
+
+/* Compact demo labels */
+
+body > div:first-child {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    line-height: 18px;
+}
+
+.card-demo {
+    top: 8px !important;
+    left: auto !important;
+    right: 8px !important;
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+}
+
+.demo-notice {
+    font-size: 12px !important;
+    padding: 7px 10px !important;
+    margin: 8px 0 12px !important;
+    border-radius: 8px !important;
+    text-align: center;
+}
+

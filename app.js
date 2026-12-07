@@ -247,7 +247,7 @@ function renderTransactions(keyword = "") {
                 </div>
 
                 <div class="transaction-amount">
-                    £${t[3]}
+                    ${Number(t[3]).toLocaleString("en-GB", {style:"currency",currency:"GBP"})}
                 </div>
 
                 <span style="color:#c7c7cc">›</span>
@@ -365,13 +365,13 @@ function openSampleTransaction(index) {
     window.scrollTo(0, 0);
 }
 const stack=document.getElementById('cardStack');
-let spread=40, gesture=null, busy=false, wheelTimer;
+let spread=120, gesture=null, busy=false, wheelTimer;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const duration=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:550;
 function createCard(card,index){
  const el=document.createElement('div'); el.className='wallet-card'; el.dataset.id=String(card.id);
  el.style.background=`linear-gradient(135deg,${/^#[0-9a-f]{6}$/i.test(card.color)?card.color:'#64748b'},#202030)`;
- el.innerHTML=`<span class="card-demo">DEMO · 示例卡片</span><span class="card-number">•••• ${escapeDetailText(card.lastFour)}</span>`;
+ el.innerHTML=`<span class="card-demo"></span><span class="card-number">•••• ${escapeDetailText(card.lastFour)}</span>`;
  
  const img = new Image();
  img.onload = () => {
@@ -388,7 +388,7 @@ function draw(animate=true){
  const nodes=cards.map(c=>[...stack.children].find(el=>el.dataset.id===String(c.id))).filter(Boolean);nodes.forEach((el,i)=>{el.style.transition=animate?'transform .55s cubic-bezier(.2,.85,.25,1.08)':'none';el.style.transform=`translate3d(0,${i*spread}px,0)`;el.style.zIndex=i+1;});
  stack.style.height=(Math.max(0,nodes.length-1)*spread+(nodes[0]?.offsetHeight||0)+24)+'px';
 }
-function renderHome(){stack.replaceChildren(...cards.map(createCard));spread=40;showPage('homePage');draw(false);}
+function renderHome(){stack.replaceChildren(...cards.map(createCard));spread=120;showPage('homePage');draw(false);}
 function fly(el,from,to){
  const ghost=el.cloneNode(true);ghost.removeAttribute('tabindex');ghost.setAttribute('aria-hidden','true');Object.assign(ghost.style,{position:'fixed',left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',margin:'0',zIndex:9999,pointerEvents:'none',transform:'none'});document.body.append(ghost);
  const a=ghost.animate([{transform:'translate(0,0)'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`}],{duration:duration(),easing:'cubic-bezier(.2,.85,.25,1)',fill:'forwards'});return a.finished.catch(()=>{}).finally(()=>ghost.remove());
@@ -396,10 +396,10 @@ function fly(el,from,to){
 async function expandCard(el){if(busy)return;busy=true;const index=cards.findIndex(c=>String(c.id)===el.dataset.id);if(index<0){busy=false;return;}const from=el.getBoundingClientRect();const clone=el.cloneNode(true);openCard(index);const target=document.querySelector('#currentCard .wallet-card');const to=target.getBoundingClientRect();target.style.visibility='hidden';const page=document.getElementById('cardDetailPage');const others=[...page.children].filter(x=>x.id!=='currentCard');others.forEach(x=>x.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:duration()}));try{await fly(clone,from,to);}finally{target.style.visibility='';busy=false;}}
 async function closeCard(){if(busy)return;busy=true;const el=document.querySelector('#currentCard .wallet-card');const from=el.getBoundingClientRect();const clone=el.cloneNode(true);const id=String(cards[selectedCard].id);renderHome();const target=[...stack.children].find(x=>x.dataset.id===id);target.style.visibility='hidden';try{await fly(clone,from,target.getBoundingClientRect());}finally{target.style.visibility='';busy=false;}}
 stack.addEventListener('pointerdown',e=>{const el=e.target.closest('.wallet-card');if(!el||busy||gesture)return;clearTimeout(wheelTimer);gesture={el,id:e.pointerId,y:e.clientY,last:e.clientY,time:performance.now(),v:0,initial:spread,moved:false,sort:false,order:cards.slice(),offset:e.clientY-el.getBoundingClientRect().top};el.setPointerCapture(e.pointerId);gesture.timer=setTimeout(()=>{if(!gesture||gesture.moved)return;gesture.sort=true;el.style.zIndex=999;el.style.transform+= ' scale(1.04)';},450);});
-stack.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const dy=e.clientY-g.y,now=performance.now();g.v=.65*g.v+.35*(e.clientY-g.last)/Math.max(1,now-g.time);g.last=e.clientY;g.time=now;if(Math.abs(dy)>6){g.moved=true;clearTimeout(g.timer);}if(g.sort){const y=e.clientY-stack.getBoundingClientRect().top-g.offset;const old=cards.findIndex(c=>String(c.id)===g.el.dataset.id),next=clamp(Math.round(y/spread),0,cards.length-1);if(old!==next){const [c]=cards.splice(old,1);cards.splice(next,0,c);draw(true);}g.el.style.transition='none';g.el.style.zIndex=999;g.el.style.transform=`translateY(${y}px) scale(1.04)`;}else if(g.moved){spread=clamp(g.initial+dy*.2,18,75);draw(false);}});
-function finish(e){const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;clearTimeout(g.timer);if(e.type==='pointercancel'){cards=g.order;renderHome();return;}if(g.sort){saveData();spread=40;draw();}else if(!g.moved){expandCard(g.el);}else{spread=clamp(spread+(performance.now()-g.time<100?g.v*8:0),18,75);draw(false);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gesture){spread=40;draw();}}));}}
+stack.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const dy=e.clientY-g.y,now=performance.now();g.v=.65*g.v+.35*(e.clientY-g.last)/Math.max(1,now-g.time);g.last=e.clientY;g.time=now;if(Math.abs(dy)>6){g.moved=true;clearTimeout(g.timer);}if(g.sort){const y=e.clientY-stack.getBoundingClientRect().top-g.offset;const old=cards.findIndex(c=>String(c.id)===g.el.dataset.id),next=clamp(Math.round(y/spread),0,cards.length-1);if(old!==next){const [c]=cards.splice(old,1);cards.splice(next,0,c);draw(true);}g.el.style.transition='none';g.el.style.zIndex=999;g.el.style.transform=`translateY(${y}px) scale(1.04)`;}else if(g.moved){spread=clamp(g.initial+dy*.2,80,150);draw(false);}});
+function finish(e){const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;clearTimeout(g.timer);if(e.type==='pointercancel'){cards=g.order;renderHome();return;}if(g.sort){saveData();spread=120;draw();}else if(!g.moved){expandCard(g.el);}else{spread=clamp(spread+(performance.now()-g.time<100?g.v*8:0),80,150);draw(false);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gesture){spread=120;draw();}}));}}
 stack.addEventListener('pointerup',finish);stack.addEventListener('pointercancel',finish);
-stack.addEventListener('wheel',e=>{if(busy||gesture)return;e.preventDefault();spread=clamp(spread-e.deltaY*.12,18,75);draw(false);clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{spread=40;draw();},160);},{passive:false});
+stack.addEventListener('wheel',e=>{if(busy||gesture)return;e.preventDefault();spread=clamp(spread-e.deltaY*.12,80,150);draw(false);clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{spread=120;draw();},160);},{passive:false});
 function installDetailGesture(){const el=document.querySelector('#currentCard .wallet-card');let start=null;el.onpointerdown=e=>{if(busy)return;start=e.clientY;el.setPointerCapture(e.pointerId);};el.onpointermove=e=>{if(start!==null)el.style.transform=`translateY(${Math.max(0,e.clientY-start)*.65}px)`;};el.onpointerup=e=>{if(start===null)return;const d=e.clientY-start;start=null;el.style.transform='';if(d>65)closeCard();};el.onpointercancel=()=>{start=null;el.style.transform='';};}
 document.getElementById('addButton').onclick=()=>alert('目前已预设示例卡片');
 document.getElementById('searchButton').onclick=()=>{const v=prompt('搜索示例卡片尾号');const i=cards.findIndex(c=>c.lastFour===v);if(i>=0)expandCard([...stack.children].find(el=>el.dataset.id===String(cards[i].id)));else if(v!==null)alert('未找到');};

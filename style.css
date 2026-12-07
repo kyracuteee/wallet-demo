@@ -779,3 +779,37 @@ body > div:first-child {
     text-align: center;
 }
 
+
+.transaction-row:nth-child(1) .transaction-icon,
+.transaction-row:nth-child(9) .transaction-icon {
+    background: #294057;
+}
+
+.transaction-row:nth-child(2) .transaction-icon {
+    background: #222222;
+}
+
+.transaction-row:nth-child(3) .transaction-icon {
+    background: #00754a;
+}
+
+.transaction-row:nth-child(4) .transaction-icon {
+    background: #efb522;
+}
+
+.transaction-row:nth-child(5) .transaction-icon {
+    background: #2995ef;
+}
+
+.transaction-row:nth-child(6) .transaction-icon {
+    background: #555555;
+}
+
+.transaction-row:nth-child(7) .transaction-icon {
+    background: #e5b900;
+}
+
+.transaction-row:nth-child(8) .transaction-icon {
+    background: #e52222;
+}
+

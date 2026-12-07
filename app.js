@@ -372,6 +372,14 @@ function createCard(card,index){
  const el=document.createElement('div'); el.className='wallet-card'; el.dataset.id=String(card.id);
  el.style.background=`linear-gradient(135deg,${/^#[0-9a-f]{6}$/i.test(card.color)?card.color:'#64748b'},#202030)`;
  el.innerHTML=`<span class="card-demo">DEMO · 示例卡片</span><span class="card-number">•••• ${escapeDetailText(card.lastFour)}</span>`;
+ 
+ const img = new Image();
+ img.onload = () => {
+     el.style.backgroundImage = `url("${img.src}")`;
+     el.style.backgroundSize = "cover";
+     el.style.backgroundPosition = "center";
+ };
+ img.src = `./card${card.id}.png`;
  el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','示例卡片 '+card.id);
  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(el.parentElement===stack) expandCard(el);}};
  return el;

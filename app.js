@@ -95,7 +95,7 @@ function openNumbers() {
             </p>
 
             <div class="number-box">
-                <span>虚拟示例卡</span>
+                <span>Apple Pay</span>
                 <span class="number-value">
                     •••• ${escapeDetailText(card.virtualLastFour)}
                 </span>
@@ -200,10 +200,10 @@ function openCard(index) {
         <div class="detail-card"
             id="currentCard"></div>
 
-        <h2 class="section-title">近期模拟交易</h2>
+        <h2 class="section-title">近期交易</h2>
 
         <div class="demo-notice">
-            模拟交易 · 非付款凭证
+        
         </div>
 
         <div class="panel"
@@ -314,7 +314,7 @@ function openSampleTransaction(index) {
         </header>
 
         <div class="demo-notice">
-            模拟交易 · 非付款凭证
+            
         </div>
 
         <div class="amount-display">
@@ -331,7 +331,7 @@ function openSampleTransaction(index) {
 
         <div class="panel">
             <div class="info-row">
-                <strong>状态：模拟批准</strong>
+                <strong>状态：已批准</strong>
             </div>
 
             <div class="info-row">
